@@ -1,3 +1,12 @@
 node_modules
 icons
 dist
+
+# macOS
+.DS_Store
+
+# Config local de Claude
+.claude/
+
+# Originales del arte de los singles (pesados). El build usa las versiones achicadas de static/img/singles/
+artes-singles/

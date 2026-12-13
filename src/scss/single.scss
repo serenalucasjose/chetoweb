@@ -1,0 +1,429 @@
+// Cheto — landing de single (misma estética que la home: fondo oscuro, grano,
+// scanlines, Montserrat fina y bordes de 1px). El color de acento sale de `color`
+// en singles/<slug>.md y llega como --accent.
+
+@use 'tokens' as *;
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    min-height: 100%;
+    background: $bg;
+    color: $fg;
+    font-family: 'Montserrat', sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+a { color: $fg; text-decoration: none; }
+img { display: block; }
+[hidden] { display: none !important; }
+h1 { margin: 0; }
+
+.thin { font-weight: 300; }
+
+@keyframes chetoPulse { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+
+/* ---------- Página ---------- */
+
+.single {
+    --accent: #{$red};
+    --pad: clamp(20px, 4vw, 56px);
+    --grain: .09;
+    --scan: .5;
+    position: relative;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow: hidden;
+    background: $bg;
+}
+
+/* ---------- Fondo ---------- */
+
+// Arte chiquito (64 px) estirado y difuminado: pesa nada y se pinta una sola vez
+.single__bg {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+
+    img {
+        position: absolute;
+        inset: -10%;
+        width: 120%;
+        height: 120%;
+        object-fit: cover;
+        filter: blur(40px) saturate(1.2) brightness(.55);
+        transform: scale(1.1);
+    }
+}
+
+// Resplandor del color del tema detrás del arte
+.single__glow {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    width: 90vmax;
+    height: 90vmax;
+    translate: -50% -50%;
+    background: radial-gradient(circle, var(--accent) 0%, transparent 60%);
+    mix-blend-mode: screen;
+    opacity: .16;
+    pointer-events: none;
+    animation: glowBreathe 14s ease-in-out infinite alternate;
+}
+
+@keyframes glowBreathe {
+    from { scale: .85; opacity: .1; }
+    to { scale: 1.1; opacity: .2; }
+}
+
+.vignette {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 45%, rgba($bg, 0) 30%, rgba($bg, .9) 100%);
+    pointer-events: none;
+}
+
+.scanlines {
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .22) 0 1px, rgba(0, 0, 0, 0) 1px 3px);
+    pointer-events: none;
+    opacity: var(--scan);
+}
+
+.grain {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    opacity: var(--grain);
+}
+
+.grain__tex {
+    position: absolute;
+    inset: -50%;
+    background-image: var(--noise);
+    background-size: 100vw 100vh;
+    image-rendering: pixelated;
+    will-change: transform;
+    animation: grain .5s steps(1) infinite;
+}
+
+@keyframes grain {
+    0% { transform: translate(0, 0); }
+    10% { transform: translate(-37vw, 13vh); }
+    20% { transform: translate(21vw, -41vh); }
+    30% { transform: translate(-8vw, 33vh); }
+    40% { transform: translate(43vw, 7vh); }
+    50% { transform: translate(-29vw, -19vh); }
+    60% { transform: translate(14vw, 44vh); }
+    70% { transform: translate(-44vw, -3vh); }
+    80% { transform: translate(31vw, 27vh); }
+    90% { transform: translate(-17vw, -36vh); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .grain__tex, .single__glow, .dot--pulse { animation: none; }
+}
+
+/* ---------- Estructura ---------- */
+
+.single__ui {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: var(--pad);
+    padding-bottom: max(var(--pad), env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(28px, 5vh, 56px);
+}
+
+.eyebrow {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+}
+
+.eyebrow--dot {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+}
+
+.dot {
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+.dot--pulse { animation: chetoPulse 1.8s ease-in-out infinite; }
+
+/* Header */
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+}
+
+.sign { line-height: 0; transition: transform .3s $ease; }
+.sign:hover { transform: scale(1.06); }
+
+.top__sign { height: clamp(40px, 8vh, 80px); width: auto; }
+
+.btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px clamp(14px, 1.6vw, 20px);
+    min-height: 44px;
+    border: 1px solid $line;
+    background: transparent;
+    color: $fg;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background .25s, border-color .25s;
+
+    &:hover { background: rgba(240, 240, 240, .08); border-color: $fg; }
+
+    @include mobile { padding: 12px; font-size: 11px; letter-spacing: .14em; }
+}
+
+.btn--solid {
+    border-color: $fg;
+
+    &:hover { background: $grad; border-color: $red; }
+}
+
+/* Contenido */
+
+.single__content {
+    align-self: center;
+    justify-self: center;
+    width: 100%;
+    max-width: 1120px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(32px, 6vw, 96px);
+
+    @include mobile {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 28px;
+    }
+}
+
+// Entrada: arte y texto aparecen con un leve desenfoque, como el logo de la home
+.single__art, .single__info {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 1.2s ease, transform 1.2s $ease, filter 1.2s ease;
+}
+
+.single__art { filter: blur(12px); }
+.single__info { transition-delay: .25s; }
+
+.single.is-ready {
+    .single__art, .single__info { opacity: 1; transform: none; filter: none; }
+}
+
+.single__art {
+    position: relative;
+    width: 100%;
+    max-width: min(62vh, 520px);
+    justify-self: end;
+    aspect-ratio: 1 / 1;
+    background: #141313;
+    box-shadow: 0 40px 120px rgba(0, 0, 0, .7), 0 0 80px -20px var(--accent);
+
+    @include mobile { justify-self: center; max-width: min(78vw, 420px); }
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border: 1px solid $line;
+        pointer-events: none;
+    }
+
+    > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+}
+
+.single__art-empty {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: repeating-linear-gradient(135deg, #141313 0 14px, #0F0E0E 14px 28px);
+
+    img { width: 22%; opacity: .25; }
+}
+
+.single__info {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 460px;
+
+    @include mobile { width: 100%; max-width: 420px; }
+}
+
+.single__title {
+    font-size: clamp(34px, 5vw, 68px);
+    font-weight: 100;
+    line-height: 1.02;
+    letter-spacing: .01em;
+    text-wrap: balance;
+}
+
+.single__meta {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: #8A8787;
+}
+
+.single__text {
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.6;
+    color: #C9C7C7;
+    text-wrap: pretty;
+
+    p { margin: 0 0 .8em; }
+    p:last-child { margin-bottom: 0; }
+    a { border-bottom: 1px solid $line; }
+}
+
+/* Tiendas */
+
+.stores {
+    display: flex;
+    flex-direction: column;
+    margin-top: 10px;
+    border-top: 1px solid rgba(240, 240, 240, .16);
+}
+
+.stores__item {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    min-height: 54px;
+    padding: 0 4px;
+    border-bottom: 1px solid rgba(240, 240, 240, .16);
+    isolation: isolate;
+    transition: padding .3s $ease, background .25s;
+
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(120deg, $violet, var(--accent));
+        opacity: 0;
+        transition: opacity .3s;
+        z-index: -1;
+    }
+
+    &:hover { padding: 0 16px; }
+    &:hover::before { opacity: .55; }
+}
+
+.stores__name { font-size: 17px; font-weight: 300; }
+
+.stores__cta {
+    display: flex;
+    gap: 8px;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    opacity: .75;
+}
+
+.stores__item:hover .stores__cta { opacity: 1; }
+
+.stores__empty {
+    padding: 16px 0;
+    font-size: 13px;
+    font-weight: 300;
+    color: #C9C7C7;
+}
+
+/* Antes de la fecha */
+
+.single__soon {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    margin-top: 10px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(240, 240, 240, .16);
+}
+
+.countdown { display: flex; flex-direction: column; gap: 6px; }
+
+.countdown__label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: #C9C7C7;
+}
+
+.countdown__time {
+    font-size: clamp(26px, 3.2vw, 40px);
+    font-weight: 100;
+    letter-spacing: .04em;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Footer */
+
+.foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px 40px;
+    flex-wrap: wrap;
+}
+
+.foot__note { color: #8A8787; }
+
+.social {
+    display: flex;
+    gap: clamp(18px, 2.4vw, 36px);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+
+    @include mobile { width: 100%; justify-content: space-between; }
+
+    a {
+        padding: 12px 0;
+        opacity: .7;
+        transition: opacity .2s;
+
+        &:hover { opacity: 1; }
+    }
+}

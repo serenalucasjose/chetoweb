@@ -18,6 +18,27 @@ npm start        # servidor local con recarga
 - **Archivos estáticos** (imágenes, videos, PDF, `CNAME`): `static/`, se copian tal cual al build.
 - **Estilos**: `src/scss/style.scss`
 
+## Landings de singles
+
+Cada tema tiene su página en `cheto.tech/<slug>/` (por ejemplo `cheto.tech/bien-chill/`),
+pensada para las campañas: arte, links a las tiendas y códigos de trackeo.
+
+1. Poner el arte (jpg cuadrado, cualquier tamaño) en `artes-singles/`.
+2. Copiar `singles/_plantilla.md` como `singles/<slug>.md` y completar título, fecha, arte, color y links.
+   El nombre del archivo es la URL.
+3. `npm run build` (o `npm run deploy`). El build achica el arte a `static/img/singles/` (eso se commitea)
+   y genera `dist/<slug>/index.html`.
+
+- **Fecha**: antes del día de salida la landing muestra cuenta regresiva (y el botón de pre-save si hay link);
+  desde las 00:00 (hora Argentina) de `fecha` muestra los links de las tiendas, sin volver a deployar.
+  Para ver cómo queda cada estado: `?preview=soon` o `?preview=out` al final de la URL.
+- **Links**: un link vacío no se muestra. Se pueden cargar antes de la fecha y quedan ocultos hasta el día.
+- **Ocultar una landing**: `publicado: false` en su `.md`.
+- **Trackeo**: lo que se pegue en `singles/_tracking.html` (GTM, GA4, Meta Pixel) va en el `<head>` de todas
+  las landings. Cada clic a una tienda o red manda el evento `cheto_click` con `{ single, destino, fase }`.
+- **Diseño**: `src/single.html` (estructura), `src/scss/single.scss` (estilos), `src/js/single.js`.
+  Los colores y breakpoints compartidos con la home están en `src/scss/_tokens.scss`.
+
 ## Modo 3D (easter egg)
 
 Un clic en el símbolo de la banda (arriba a la izquierda) cambia los videos por un

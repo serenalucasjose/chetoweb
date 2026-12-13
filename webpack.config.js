@@ -4,9 +4,16 @@ const CopyWebpackPlugin = require('copy-webpack-plugin');
 const TerserWebpackPlugin = require('terser-webpack-plugin');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const CssMinimizerWebpackPlugin = require('css-minimizer-webpack-plugin');
+const { loadSingles, esc } = require('./scripts/singles.js');
+
+// Landings de singles: una página por cada singles/<slug>.md → dist/<slug>/index.html
+const singles = loadSingles();
 
 module.exports = (env, argv) => ({
-    entry: './src/js/main.js',
+    entry: {
+        main: './src/js/main.js',
+        single: './src/js/single.js',
+    },
     mode: 'production',
     output: {
         // Hash del contenido en el nombre: cada deploy genera archivos nuevos y el CDN
@@ -25,8 +32,17 @@ module.exports = (env, argv) => ({
         new HtmlWebpackPlugin({
             template: './src/index.html',
             filename: 'index.html',
-            inject: 'body'
+            inject: 'body',
+            chunks: ['main'],
         }),
+        ...singles.map(single => new HtmlWebpackPlugin({
+            template: './src/single.html',
+            filename: `${single.slug}/index.html`,
+            inject: 'body',
+            chunks: ['single'],
+            single,
+            esc,
+        })),
         new CopyWebpackPlugin({
             patterns: [
                 // Runtime de MediaPipe para el seguimiento de cara (se sirve desde el propio sitio)
@@ -36,7 +52,7 @@ module.exports = (env, argv) => ({
             ]
         }),
         new MiniCssExtractPlugin({
-            filename: 'styles.[contenthash:8].css'
+            filename: '[name].[contenthash:8].css'
         })
     ],
     module: {

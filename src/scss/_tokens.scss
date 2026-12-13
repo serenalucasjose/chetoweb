@@ -1,0 +1,13 @@
+// Colores, medidas y breakpoints compartidos entre la home (style.scss) y las landings de singles (single.scss)
+
+$bg: #0B0A0A;
+$fg: #F0F0F0;
+$red: #A02321;
+$violet: #400090;
+$ease: cubic-bezier(.2, .7, .2, 1);
+$mobile: 959.98px;
+$line: rgba(240, 240, 240, .35);
+$grad: linear-gradient(120deg, $violet, $red);
+
+@mixin mobile { @media (max-width: $mobile) { @content; } }
+@mixin desktop { @media (min-width: $mobile + .02px) { @content; } }

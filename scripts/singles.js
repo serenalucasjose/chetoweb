@@ -7,6 +7,7 @@
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
+const ICONS = require('./store-icons.js');
 
 const ROOT = path.resolve(__dirname, '..');
 const SINGLES_DIR = path.join(ROOT, 'singles');
@@ -150,7 +151,7 @@ function loadSingles() {
             const stores = links
                 .filter(([k, url]) => url && k !== 'presave')
                 .sort(([a], [b]) => (known.indexOf(a) + 1 || 99) - (known.indexOf(b) + 1 || 99))
-                .map(([key, url]) => ({ key, url, label: STORES[key] || key.replace(/_/g, ' ') }));
+                .map(([key, url]) => ({ key, url, label: STORES[key] || key.replace(/_/g, ' '), icon: ICONS[key] || ICONS.default }));
             const art = prepareArt(single, `singles/${file}`);
             const description = data.descripcion || `${data.titulo}, el nuevo single de Cheto. Escuchalo en Spotify, YouTube Music y todas las plataformas.`;
             return {

@@ -85,7 +85,10 @@
                     <!-- Desde la fecha: links a las tiendas -->
                     <nav class="stores" data-when="out" aria-label="Escuchar en">
 <% if (s.stores.length) { s.stores.forEach(st => { %>                        <a class="stores__item" href="<%= esc(st.url) %>" target="_blank" rel="noopener" data-track="<%= st.key %>">
-                            <span class="stores__name"><%= esc(st.label) %></span>
+                            <span class="stores__name">
+                                <svg class="stores__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="<%= st.icon %>"/></svg>
+                                <%= esc(st.label) %>
+                            </span>
                             <span class="stores__cta">Escuchar<span class="thin">↗</span></span>
                         </a>
 <% }); } else { %>                        <span class="stores__empty">Disponible en todas las plataformas muy pronto.</span>

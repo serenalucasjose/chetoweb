@@ -1,11 +1,26 @@
 <!--
-    Códigos de trackeo de las landings de singles.
-    Todo lo que se pegue acá va dentro del <head> de cada landing (no de la home).
+    ============================================================
+    CÓDIGOS DE TRACKEO DE LAS LANDINGS DE SINGLES
+    ============================================================
 
-    Pegar acá el snippet de Google Tag Manager, GA4 (gtag) y/o Meta Pixel tal como lo dan.
-    Las landings ya mandan un evento "cheto_click" en cada clic a una tienda o red,
-    con { single, destino, fase }:
-      - GTM:  dataLayer.push({ event: 'cheto_click', ... })
-      - GA4:  gtag('event', 'cheto_click', ...)
-      - Meta: fbq('trackCustom', 'ChetoClick', ...)
+    Pegá los scripts DEBAJO de este comentario, tal cual te los da cada plataforma.
+    Después hacé `npm run deploy`.
+
+    - Se insertan dentro del <head> de TODAS las landings de singles (cheto.tech/bien-chill/, etc.).
+      La home (cheto.tech) no los lleva.
+    - Ejemplos de lo que va acá:
+        · Google Tag Manager: la parte que dice "pegar en el <head>"
+        · Google Analytics 4: el bloque <script async src="https://www.googletagmanager.com/gtag/js?id=G-..."> + <script>gtag(...)</script>
+        · Meta Pixel: el bloque <script>!function(f,b,e,v,n,t,s){...}</script>
+        · TikTok Pixel u otros: igual, el snippet completo
+
+    Eventos que ya mandan las landings (no hay que programar nada):
+    cada clic a una tienda o red dispara "cheto_click" con { single, destino, fase }
+      - single:  el slug del tema (ej: bien-chill)
+      - destino: spotify, apple_music, youtube_music, presave, home, social-instagram...
+      - fase:    soon (antes de la fecha) u out (ya salió)
+    Se envía a:  GTM → dataLayer · GA4 → gtag('event', 'cheto_click') · Meta → fbq('trackCustom', 'ChetoClick')
 -->
+
+<!-- Pegá los scripts acá abajo -->
+

@@ -251,7 +251,7 @@ h1 { margin: 0; }
     background: #141313;
     box-shadow: 0 40px 120px rgba(0, 0, 0, .7), 0 0 80px -20px var(--accent);
 
-    @include mobile { justify-self: center; max-width: min(78vw, 420px); }
+    @include mobile { justify-self: center; max-width: min(66vw, 360px); }
 
     &::after {
         content: '';
@@ -343,11 +343,35 @@ h1 { margin: 0; }
         z-index: -1;
     }
 
-    &:hover { padding: 0 16px; }
-    &:hover::before { opacity: .55; }
+    // Solo con mouse: en pantallas táctiles el hover queda "pegado" después del toque
+    @media (hover: hover) {
+        &:hover { padding: 0 16px; }
+        &:hover::before { opacity: .55; }
+    }
+
+    &:active::before { opacity: .55; }
+
+    @include mobile { min-height: 58px; }
 }
 
-.stores__name { font-size: 17px; font-weight: 300; }
+.stores__name {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 17px;
+    font-weight: 300;
+}
+
+.stores__icon {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+    opacity: .85;
+    transition: opacity .25s, transform .3s $ease;
+}
+
+.stores__item:hover .stores__icon { opacity: 1; transform: scale(1.1); }
 
 .stores__cta {
     display: flex;

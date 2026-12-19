@@ -57,7 +57,9 @@ module.exports = (env, argv) => ({
                 // Runtime de MediaPipe para el seguimiento de cara (se sirve desde el propio sitio)
                 { from: 'node_modules/@mediapipe/tasks-vision/wasm/vision_wasm_internal.*', to: 'mediapipe/wasm/[name][ext]' },
                 { from: 'node_modules/@mediapipe/tasks-vision/wasm/vision_wasm_nosimd_internal.*', to: 'mediapipe/wasm/[name][ext]' },
-                { from: 'static' }
+                { from: 'static' },
+                // Audio de las preescuchas: solo de los temas que todavía no salieron (ver preparePreview)
+                ...singles.filter(s => s.preview).map(s => ({ from: s.preview.src, to: `${s.slug}/${s.preview.file}` })),
             ]
         }),
         new MiniCssExtractPlugin({

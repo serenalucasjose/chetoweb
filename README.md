@@ -68,7 +68,18 @@ pensada para las campañas: arte, links a las tiendas y códigos de trackeo.
 
 - **Fecha**: antes del día de salida la landing muestra cuenta regresiva (y el botón de pre-save si hay link);
   desde las 00:00 (hora Argentina) de `fecha` muestra los links de las tiendas, sin volver a deployar.
-  Para ver cómo queda cada estado: `?preview=soon` o `?preview=out` al final de la URL.
+  Para ver cómo queda cada estado: `?preview=soon`, `?preview=listen` (preescucha) o `?preview=out` al final de la URL.
+- **Preescucha**: con `preescucha: <archivo>.mp3` en el `.md` (el audio va en `preescuchas/`), los 2 días antes de la
+  fecha (`preescucha_dias` para cambiarlo) la landing muestra un reproductor con la cuenta regresiva. El día de salida
+  desaparece sola y en su lugar quedan los links de las tiendas (Spotify primero). Para probarla: `?preview=listen`.
+  - **Letra en tiempo real**: `singles/<slug>.lrc`, una línea por verso con el momento en que empieza:
+    `[01:33.45] Justo con vos quiero hablar,`. Una línea con solo el tiempo apaga la letra (partes instrumentales).
+    Un clic en un verso salta a ese momento. Sin tiempos, la letra se muestra fija.
+  - El audio se publica en `cheto.tech/<slug>/preescucha.mp3` desde el deploy: **el repo es público**, así que el
+    archivo conviene commitearlo y deployarlo recién cuando arranca la preescucha. Los deploys hechos después de la
+    fecha ya no lo publican. Conviene un mp3 de 160 kbps (unos 3,5 MB):
+    `ffmpeg -i master.wav -map_metadata -1 -b:a 160k preescuchas/<slug>.mp3`.
+  - Mide `cheto_click` con destino `preescucha` (primer play) y `preescucha-completa` (la escuchó hasta el final).
 - **Links**: un link vacío no se muestra. Se pueden cargar antes de la fecha y quedan ocultos hasta el día.
 - **Ocultar una landing**: `publicado: false` en su `.md` (tampoco aparece en la tarjeta de la home).
 - **Opcionales del `.md`**: `hora` (si sale a otra hora que las 00:00), `subtitulo` (aparece al lado de "Cheto",

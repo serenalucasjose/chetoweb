@@ -31,7 +31,7 @@
 -->
 
 <body>
-    <main class="single" id="single" data-slug="<%= s.slug %>" data-release="<%= s.date.iso %>"
+    <main class="single" id="single" data-slug="<%= s.slug %>" data-release="<%= s.date.iso %>"<% if (s.preview) { %> data-preview-start="<%= s.preview.start %>"<% } %>
         style="--accent: <%= esc(s.color) %>">
 
         <!-- Fondo: el arte difuminado + textura -->
@@ -64,6 +64,7 @@
                         <span class="dot dot--pulse"></span>
                         <span data-when="out">Nuevo single</span>
                         <span data-when="soon" hidden>Próximo single · <%= s.date.short %></span>
+                        <span data-when="listen" hidden>Preescucha</span>
                     </div>
 
                     <h1 class="single__title"><%= esc(s.title) %></h1>
@@ -71,8 +72,32 @@
 
 <% if (s.bodyHtml) { %>                    <div class="single__text"><%= s.bodyHtml %></div>
 <% } %>
+<% if (s.preview) { %>                    <!-- Preescucha: los días antes de la salida, reproductor y letra sincronizada (singles/<%= s.slug %>.lrc) -->
+                    <section class="preview" data-when="listen" hidden aria-label="Preescucha de <%= esc(s.title) %>">
+                        <div class="player">
+                            <button class="player__btn" id="play" type="button" aria-label="Escuchar">
+                                <svg class="player__icon player__icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+                                <svg class="player__icon player__icon--pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+                            </button>
+                            <div class="player__body">
+                                <span class="player__label">Escuchalo antes que nadie</span>
+                                <div class="player__bar" id="bar" role="slider" tabindex="0" aria-label="Posición" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                                    <div class="player__fill" id="fill"></div>
+                                </div>
+                                <div class="player__time"><span id="cur">0:00</span><span id="dur"></span></div>
+                            </div>
+                            <audio id="audio" preload="none" data-src="<%= s.preview.file %>"></audio>
+                        </div>
+<% if (s.preview.lyrics.length) { %>                        <div class="lyrics<% if (!s.preview.synced) { %> lyrics--static<% } %>" id="lyrics">
+                            <div class="lyrics__list" id="lyrics-list">
+<% s.preview.lyrics.forEach(l => { if (l.text) { %>                                <p class="lyrics__line"<% if (l.t !== null) { %> data-t="<%= l.t %>"<% } %>><%= esc(l.text) %></p>
+<% } else if (l.t !== null) { %>                                <span class="lyrics__gap" data-t="<%= l.t %>" hidden></span>
+<% } }); %>                            </div>
+                        </div>
+<% } %>                    </section>
+<% } %>
                     <!-- Antes de la fecha: cuenta regresiva (y pre-save si hay link) -->
-                    <div class="single__soon" data-when="soon" hidden>
+                    <div class="single__soon" data-when="soon listen" hidden>
                         <div class="countdown" aria-live="polite">
                             <span class="countdown__label">Sale el <%= s.date.long %></span>
                             <span class="countdown__time" id="countdown"></span>

@@ -12,6 +12,7 @@ const ICONS = require('./store-icons.js');
 const ROOT = path.resolve(__dirname, '..');
 const SINGLES_DIR = path.join(ROOT, 'singles');
 const ARTES_DIR = path.join(ROOT, 'artes-singles');
+const PREVIEWS_DIR = path.join(ROOT, 'preescuchas'); // audios de las preescuchas (se commitean: el repo es público)
 const OUT_IMG_DIR = path.join(ROOT, 'static', 'img', 'singles'); // se commitea: el build no depende de los originales
 const SITE_URL = 'https://cheto.tech';
 const TZ_OFFSET = '-03:00'; // hora de Argentina
@@ -128,6 +129,47 @@ function parseDate(fecha, hora, file) {
     };
 }
 
+/* ---------- Preescucha (audio y letra sincronizada) ---------- */
+
+// Letra en formato LRC: `[mm:ss.cc] texto` por línea. Una línea con solo el tiempo apaga la letra
+// (partes instrumentales); las que empiezan con # son comentarios. Sin tiempos, se muestra fija.
+function parseLyrics(file) {
+    if (!fs.existsSync(file)) return [];
+    return fs.readFileSync(file, 'utf8').split(/\r?\n/)
+        .filter(line => line.trim() && !line.trim().startsWith('#'))
+        .map((line, i) => {
+            const m = line.match(/^\s*\[(\d+):(\d+(?:\.\d+)?)\]\s*(.*)$/);
+            if (!m) return { t: null, text: line.trim() };
+            return { t: Math.round((Number(m[1]) * 60 + Number(m[2])) * 100) / 100, text: m[3].trim() };
+        })
+        .map((l, i, all) => {
+            if (l.t !== null && i && all[i - 1].t !== null && l.t < all[i - 1].t) {
+                throw new Error(`${path.relative(ROOT, file)}: la línea "${l.text}" tiene un tiempo menor que la anterior`);
+            }
+            return l;
+        });
+}
+
+// La preescucha arranca `preescucha_dias` días (2 por defecto) antes de la salida y termina al salir.
+// Si el build se hace cuando el tema ya salió, el audio no se publica.
+function preparePreview(data, slug, date, file) {
+    if (!data.preescucha) return null;
+    const src = path.join(PREVIEWS_DIR, data.preescucha);
+    if (!fs.existsSync(src)) throw new Error(`${file}: no encuentro preescuchas/${data.preescucha}`);
+    if (Date.now() >= Date.parse(date.iso)) return null;
+    const days = Number(data.preescucha_dias || 2);
+    if (!(days > 0)) throw new Error(`${file}: "preescucha_dias" tiene que ser un número mayor que 0`);
+    const start = new Date(Date.parse(date.iso) - days * 86400000).toISOString();
+    const lyrics = parseLyrics(path.join(SINGLES_DIR, `${slug}.lrc`));
+    return {
+        src,
+        file: `preescucha${path.extname(src)}`,
+        start,
+        lyrics,
+        synced: lyrics.some(l => l.t !== null),
+    };
+}
+
 /* ---------- Carga ---------- */
 
 function loadSingles() {
@@ -153,6 +195,7 @@ function loadSingles() {
                 .sort(([a], [b]) => (known.indexOf(a) + 1 || 99) - (known.indexOf(b) + 1 || 99))
                 .map(([key, url]) => ({ key, url, label: STORES[key] || key.replace(/_/g, ' '), icon: ICONS[key] || ICONS.default }));
             const art = prepareArt(single, `singles/${file}`);
+            const preview = preparePreview(data, slug, date, `singles/${file}`);
             const description = data.descripcion || `${data.titulo}, el nuevo single de Cheto. Escuchalo en Spotify, YouTube Music y todas las plataformas.`;
             return {
                 slug,
@@ -166,6 +209,7 @@ function loadSingles() {
                 artSmall: art && art.artSmall,
                 description,
                 bodyHtml: markdown(body),
+                preview,
                 url: `${SITE_URL}/${slug}/`,
                 ogImage: art ? `${SITE_URL}/${art.art}` : `${SITE_URL}/img/og-cheto.jpg`,
                 tracking,

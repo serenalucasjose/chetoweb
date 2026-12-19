@@ -34,6 +34,8 @@ pensada para las campañas: arte, links a las tiendas y códigos de trackeo.
   Para ver cómo queda cada estado: `?preview=soon` o `?preview=out` al final de la URL.
 - **Links**: un link vacío no se muestra. Se pueden cargar antes de la fecha y quedan ocultos hasta el día.
 - **Ocultar una landing**: `publicado: false` en su `.md`.
+- **Home**: la tarjeta de abajo a la derecha muestra el último single que ya salió (o el próximo, con su fecha,
+  si todavía no salió ninguno) y lleva a su landing. Cambia sola el día de salida. Para probar: `?hoy=2027-01-10`.
 - **Trackeo**: lo que se pegue en `singles/_tracking.html` (GTM, GA4, Meta Pixel) va en el `<head>` de todas
   las landings. Cada clic a una tienda o red manda el evento `cheto_click` con `{ single, destino, fase }`.
 - **Diseño**: `src/single.html` (estructura), `src/scss/single.scss` (estilos), `src/js/single.js`.

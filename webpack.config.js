@@ -34,6 +34,15 @@ module.exports = (env, argv) => ({
             filename: 'index.html',
             inject: 'body',
             chunks: ['main'],
+            // La home elige en el navegador el último single que ya salió (ver featuredSingle en main.js)
+            singlesJson: JSON.stringify(singles.map(s => ({
+                slug: s.slug,
+                title: s.title,
+                release: s.date.iso,
+                when: s.date.short.replace(/ \d{4}$/, ''), // "22 dic"
+                art: s.art,
+                artSmall: s.artSmall,
+            }))).replace(/</g, '\\u003c'),
         }),
         ...singles.map(single => new HtmlWebpackPlugin({
             template: './src/single.html',

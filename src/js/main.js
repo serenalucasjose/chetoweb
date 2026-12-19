@@ -34,19 +34,67 @@ function applyContent() {
         btn.title = 'Stems disponibles próximamente';
     }
 
-    $$('[data-album-art]').forEach(img => { img.src = config.albumArt; });
-    if (config.albumBgVideo) albumVideo.src = config.albumBgVideo;
-    else albumVideo.remove();
-    $$('[data-album-blur]').forEach(img => {
-        img.src = config.albumArtBlur || config.albumArt;
-        // Sin versión difuminada, se difumina en vivo (funciona, pero el hover es más pesado)
-        img.classList.toggle('is-live-blur', !config.albumArtBlur);
-    });
+    // La tarjeta de abajo a la derecha muestra el último single; sin singles, el disco
+    if (!applyFeaturedSingle()) {
+        $$('[data-album-art]').forEach(img => { img.src = config.albumArt; });
+        if (config.albumBgVideo) albumVideo.src = config.albumBgVideo;
+        else albumVideo.remove();
+        $$('[data-album-blur]').forEach(img => {
+            img.src = config.albumArtBlur || config.albumArt;
+            // Sin versión difuminada, se difumina en vivo (funciona, pero el hover es más pesado)
+            img.classList.toggle('is-live-blur', !config.albumArtBlur);
+        });
+    }
 
     const g = { suave: [.05, .25], medio: [.09, .5], fuerte: [.15, .85] }[config.effects] || [.09, .5];
     stage.style.setProperty('--grain', g[0]);
     stage.style.setProperty('--scan', g[1]);
     stage.style.setProperty('--overlay', config.overlay ?? 1);
+}
+
+/* ---------- Último single (tarjeta de abajo a la derecha) ---------- */
+
+// El último single que ya salió; si todavía no salió ninguno, el próximo.
+// Se decide en el navegador: el día de salida cambia solo, sin volver a deployar.
+// Para probar otra fecha: ?hoy=2027-01-10 al final de la URL.
+function featuredSingle() {
+    let list = [];
+    try { list = JSON.parse($('#singles-data')?.textContent || '[]'); } catch { /* sin datos */ }
+    if (!list.length) return null; // ya vienen ordenados por fecha
+    const now = Date.parse(new URLSearchParams(location.search).get('hoy')) || Date.now();
+    const out = list.filter(s => Date.parse(s.release) <= now);
+    return out.length ? { ...out[out.length - 1], out: true } : { ...list[0], out: false };
+}
+
+function applyFeaturedSingle() {
+    const s = featuredSingle();
+    if (!s) return false;
+    $$('[data-feature]').forEach(a => {
+        a.href = `${s.slug}/`; // su landing (antes de la fecha, con cuenta regresiva)
+        a.removeAttribute('target');
+        a.removeAttribute('aria-disabled');
+    });
+    $$('[data-feature-eyebrow]').forEach(el => { el.textContent = s.out ? 'Nuevo single' : 'Próximo single'; });
+    $$('[data-feature-title]').forEach(el => { el.textContent = s.title; });
+    $$('[data-feature-cta]').forEach(el => {
+        const label = document.createElement('span');
+        label.textContent = s.out ? 'Escuchar' : s.when;
+        const arrow = document.createElement('span');
+        arrow.className = 'thin';
+        arrow.textContent = '↗';
+        el.replaceChildren(label, arrow);
+    });
+    $$('[data-album-art]').forEach(img => {
+        if (s.art) img.src = s.art;
+        if (img.alt) img.alt = `${s.title} — arte de tapa`;
+    });
+    // El video del hover es del disco: con un single, de fondo va su arte difuminado
+    albumVideo.remove();
+    $$('[data-album-blur]').forEach(img => {
+        img.src = s.artSmall || s.art || '';
+        img.classList.add('is-live-blur');
+    });
+    return true;
 }
 
 function videoEl(src, label) {

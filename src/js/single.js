@@ -80,6 +80,23 @@ function keepCampaign() {
     });
 }
 
+/* ---------- Cerrar: volver a la home ---------- */
+
+// La landing se comporta como un modal: un clic en el fondo (fuera del arte, de la info
+// y de los links) o Escape vuelven a la home. Usa el link de la home para mantener los utm_*.
+function goHome() {
+    location.href = $('a[data-track="home"]').href;
+}
+
+function setupClose() {
+    page.addEventListener('click', e => {
+        if (e.target.closest('a, button, .single__art, .single__info')) return;
+        if (String(getSelection())) return; // estaba seleccionando texto
+        goHome();
+    });
+    addEventListener('keydown', e => { if (e.key === 'Escape') goHome(); });
+}
+
 /* ---------- Textura (igual que la home) ---------- */
 
 function makeGrain() {
@@ -103,6 +120,7 @@ function makeGrain() {
 
 applyLinks();
 keepCampaign();
+setupClose();
 render();
 makeGrain();
 $$('[data-track]').forEach(a => a.addEventListener('click', () => track(a.dataset.track)));

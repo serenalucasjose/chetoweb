@@ -101,14 +101,14 @@
             </div>
 
             <!-- Tarjeta del disco (desktop) -->
-            <a class="album-card album-card--desk" id="album-desk" data-link="albumUrl" target="_blank" rel="noopener">
+            <a class="album-card album-card--desk" id="album-desk" data-feature data-link="albumUrl" target="_blank" rel="noopener">
                 <div class="album-card__art">
                     <img data-album-art alt="Lo que hay debajo — arte de tapa">
                 </div>
                 <div class="album-card__info">
-                    <span class="eyebrow">Nuevo disco</span>
-                    <span class="album-card__title">Lo que hay debajo</span>
-                    <span class="album-card__cta">
+                    <span class="eyebrow" data-feature-eyebrow>Nuevo disco</span>
+                    <span class="album-card__title" data-feature-title>Lo que hay debajo</span>
+                    <span class="album-card__cta" data-feature-cta>
                         <span data-if-link="albumUrl">Escuchar</span><span class="thin" data-if-link="albumUrl">↗</span>
                         <span data-if-no-link="albumUrl">Próximamente</span>
                     </span>
@@ -117,13 +117,13 @@
 
             <footer class="foot">
                 <!-- Tarjeta del disco (mobile) -->
-                <a class="album-card album-card--mob" data-link="albumUrl" target="_blank" rel="noopener">
+                <a class="album-card album-card--mob" data-feature data-link="albumUrl" target="_blank" rel="noopener">
                     <img data-album-art alt="Lo que hay debajo — arte de tapa">
                     <div class="album-card__info">
-                        <span class="eyebrow">Nuevo disco</span>
-                        <span class="album-card__title">Lo que hay debajo</span>
+                        <span class="eyebrow" data-feature-eyebrow>Nuevo disco</span>
+                        <span class="album-card__title" data-feature-title>Lo que hay debajo</span>
                     </div>
-                    <span class="album-card__cta">
+                    <span class="album-card__cta" data-feature-cta>
                         <span data-if-link="albumUrl">Escuchar</span><span class="thin" data-if-link="albumUrl">↗</span>
                         <span data-if-no-link="albumUrl">Pronto</span>
                     </span>
@@ -204,6 +204,8 @@
             </div>
         </div>
     </main>
+    <!-- Singles para la tarjeta de abajo a la derecha: los genera el build desde singles/*.md -->
+    <script id="singles-data" type="application/json"><%= htmlWebpackPlugin.options.singlesJson %></script>
 </body>
 
 </html>

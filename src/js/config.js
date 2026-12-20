@@ -14,7 +14,7 @@ export default {
     splatUrl: 'splat/cheto-full.sog',            // desktop: 798 mil gaussianas, 6,8 MB
     splatUrlMobile: 'splat/cheto-mobile.sog',    // pantallas táctiles: 350 mil, 3,2 MB
     splatUrlLite: 'splat/cheto-mobile-lite.sog', // si en mobile no alcanza bajando la resolución: 200 mil
-    faceTracking: true,      // solo computadoras, botón "Cámara": mueve el fondo 3D siguiendo la cara por webcam (opt-in)
+    faceTracking: false,     // apagado: true vuelve a mostrar en computadoras el botón "Cámara" (sigue la cara por webcam)
     faceParallax: 6,         // amplitud de ese movimiento (más = más exagerado)
     mobileParallax: 3.2,     // celulares: amplitud del vaivén y de la inclinación (desktop con mouse: 1,2)
     tiltControl: true,       // celulares y tablets: el giroscopio mueve la cámara (en iPhone pide permiso). Sin él, vaivén automático

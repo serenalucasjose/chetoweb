@@ -103,13 +103,13 @@ pensada para las campañas: arte, links a las tiendas y códigos de trackeo.
 ## Modo 3D (easter egg)
 
 Un clic en el símbolo de la banda (arriba a la izquierda) cambia los videos por un
-gaussian splat del edificio con parallax 3D. En computadoras sigue el mouse, y opcionalmente la cara por webcam;
-en celulares y tablets, el giroscopio del teléfono.
+gaussian splat del edificio con parallax 3D. En computadoras sigue el mouse; en celulares y tablets, el giroscopio
+del teléfono.
 Otro clic vuelve a los videos.
 
 - El símbolo late para invitar al clic hasta que el visitante descubre el modo 3D; después se calma en ese
   navegador (`localStorage`: `cheto-modo-3d-visto`).
-- Al entrar se abre un modal que explica cómo moverse y ofrece activar la cámara. Mientras está abierto
+- Al entrar se abre un modal que explica cómo moverse. Mientras está abierto
   la escena se congela.
 - La descarga del visor y del splat se adelanta al pasar el mouse o tocar el símbolo. Si en 45 segundos no
   cargó o falla, vuelve a los videos y el modal avisa que se puede reintentar.
@@ -125,14 +125,15 @@ Otro clic vuelve a los videos.
 - Rendimiento: cada gaussiana se dibuja hasta 2,0 desvíos en desktop y 1,8 en mobile (Spark usa 2,83),
   la resolución interna se adapta sola a la fluidez, no se redibuja con la cámara quieta y la
   escena se congela con el modal abierto.
-- Movimiento: mouse en desktop, y cara por webcam (opt-in, solo computadoras). En celulares y tablets no se ofrece la
-  cámara: al tocar "Entrar" en el modal se activa el giroscopio (en iPhone pide permiso). Sin permiso o sin sensor,
-  la escena hace un vaivén automático.
+- Movimiento: mouse en desktop. En celulares y tablets, al tocar "Entrar" en el modal se activa el giroscopio
+  (en iPhone pide permiso). Sin permiso o sin sensor, la escena hace un vaivén automático.
+- Seguir la cara por webcam (MediaPipe) está apagado: `faceTracking: true` en `src/js/config.js` vuelve a mostrar
+  el botón "Cámara" en computadoras. En celulares nunca se ofrece.
 - Pruebas: `?splat=full|mobile|lite|<archivo>`, `?dpr=`, `?fps=` (0 = sin tope) y `?std=` fuerzan versión y calidad.
 - Visor: [Spark](https://sparkjs.dev) (`src/js/splat-bg.js`). Cara: MediaPipe (`src/js/face-track.js`).
   El runtime de MediaPipe y el modelo (`static/models/blaze_face_short_range.tflite`) se sirven desde el propio
   sitio; el video de la cámara no sale del navegador.
-- Se activa/desactiva con `splatEasterEgg` y `faceTracking` en `src/js/config.js`.
+- El modo 3D se activa/desactiva con `splatEasterEgg` en `src/js/config.js`.
 
 ## Publicar
 

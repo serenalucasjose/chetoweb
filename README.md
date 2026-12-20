@@ -84,7 +84,7 @@ pensada para las campañas: arte, links a las tiendas y códigos de trackeo.
   - Mide `cheto_click` con destino `preescucha` (primer play) y `preescucha-completa` (la escuchó hasta el final).
 - **Links**: un link vacío no se muestra. Se pueden cargar antes de la fecha y quedan ocultos hasta el día.
 - **Ocultar una landing**: `publicado: false` en su `.md` (tampoco aparece en la tarjeta de la home).
-- **Opcionales del `.md`**: `hora` (si sale a otra hora que las 00:00), `subtitulo` (aparece al lado de "Cheto",
+- **Opcionales del `.md`**: `hora` (si sale a otra hora que las 00:00), `subtitulo` (aparece debajo del título,
   ej. "feat. Alguien"), `descripcion` (para buscadores y al compartir el link), `slug` (si la URL tiene que ser
   distinta del nombre del archivo) y texto debajo del `---` final, con **negrita**, *cursiva* y [links](https://cheto.tech).
 - **Arte**: los originales de `artes-singles/` no se suben al repo (son pesados); se commitean las versiones

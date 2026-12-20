@@ -68,7 +68,8 @@
                     </div>
 
                     <h1 class="single__title"><%= esc(s.title) %></h1>
-                    <div class="single__meta">Cheto<% if (s.subtitle) { %> · <%= esc(s.subtitle) %><% } %></div>
+<% if (s.subtitle) { %>                    <div class="single__meta"><%= esc(s.subtitle) %></div>
+<% } %>
 
 <% if (s.bodyHtml) { %>                    <div class="single__text"><%= s.bodyHtml %></div>
 <% } %>

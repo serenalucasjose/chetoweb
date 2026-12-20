@@ -6,7 +6,7 @@ hora: 00:00                # opcional, si sale a otra hora
 arte: nombre-del-arte.jpg  # archivo dentro de artes-singles/
 color: "#A02321"           # color de acento de la landing (el del arte queda bien)
 descripcion:               # opcional: texto para buscadores y al compartir el link
-subtitulo:                 # opcional: aparece al lado de "Cheto" (ej: "feat. Alguien")
+subtitulo:                 # opcional: aparece debajo del título (ej: "feat. Alguien")
 publicado: true            # false = no se genera la landing
 preescucha:                # opcional: audio en preescuchas/ (ej: nombre-del-tema.mp3). Se escucha en la landing los días antes de la fecha
 preescucha_dias: 2         # opcional: cuántos días antes arranca la preescucha (2 si no se pone)

@@ -103,7 +103,7 @@ const player = (() => {
         if (!el || !box) return;
         const y = el.offsetTop - box.clientHeight * .38 + el.offsetHeight / 2;
         list.style.transition = reduced ? 'none' : '';
-        list.style.transform = `translateY(${-Math.max(0, y)}px)`;
+        list.style.transform = `translateY(${-y}px)`;
     }
 
     function loop() {

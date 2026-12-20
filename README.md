@@ -72,6 +72,8 @@ pensada para las campañas: arte, links a las tiendas y códigos de trackeo.
 - **Preescucha**: con `preescucha: <archivo>.mp3` en el `.md` (el audio va en `preescuchas/`), los 2 días antes de la
   fecha (`preescucha_dias` para cambiarlo) la landing muestra un reproductor con la cuenta regresiva. El día de salida
   desaparece sola y en su lugar quedan los links de las tiendas (Spotify primero). Para probarla: `?preview=listen`.
+  - **Volumen**: arranca al 60% y cada navegador recuerda el que eligió. En iPhone y iPad no hay control (el volumen
+    va por los botones del teléfono).
   - **Letra en tiempo real**: `singles/<slug>.lrc`, una línea por verso con el momento en que empieza:
     `[01:33.45] Justo con vos quiero hablar,`. Una línea con solo el tiempo apaga la letra (partes instrumentales).
     Un clic en un verso salta a ese momento. Sin tiempos, la letra se muestra fija.

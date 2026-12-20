@@ -586,11 +586,63 @@ h1 { margin: 0; }
 .player__time {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     font-size: 11px;
     font-weight: 300;
     letter-spacing: .08em;
     font-variant-numeric: tabular-nums;
     color: #8A8787;
+}
+
+#dur:not(:empty)::before { content: ' / '; }
+
+.player__vol {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #C9C7C7;
+}
+
+.player__vol-icon {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+}
+
+.player__vol.is-muted .player__vol-wave { opacity: .2; }
+
+// Línea fina como la barra del tema; el relleno sigue a --v (0 a 1)
+.player__vol-range {
+    --v: .6;
+    width: 84px;
+    height: 18px;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+
+    &::-webkit-slider-runnable-track {
+        height: 2px;
+        background: linear-gradient(90deg, var(--accent) calc(var(--v) * 100%), rgba(240, 240, 240, .18) 0);
+    }
+
+    &::-moz-range-track { height: 2px; background: rgba(240, 240, 240, .18); }
+    &::-moz-range-progress { height: 2px; background: var(--accent); }
+
+    &::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 10px;
+        height: 10px;
+        margin-top: -4px;
+        border-radius: 50%;
+        background: $fg;
+    }
+
+    &::-moz-range-thumb { width: 10px; height: 10px; border: 0; border-radius: 50%; background: $fg; }
+
+    &:focus-visible { outline: 1px solid $line; outline-offset: 2px; }
 }
 
 // Letra: ventana de pocas líneas; la activa se queda cerca del centro y el resto se desvanece

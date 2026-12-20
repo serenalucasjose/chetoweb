@@ -84,7 +84,13 @@
                                 <div class="player__bar" id="bar" role="slider" tabindex="0" aria-label="Posición" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
                                     <div class="player__fill" id="fill"></div>
                                 </div>
-                                <div class="player__time"><span id="cur">0:00</span><span id="dur"></span></div>
+                                <div class="player__time">
+                                    <span><span id="cur">0:00</span><span id="dur"></span></span>
+                                    <label class="player__vol" id="vol-wrap">
+                                        <svg class="player__vol-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="player__vol-wave" d="M15 9a4.2 4.2 0 0 1 0 6M17.6 6.6a7.6 7.6 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                                        <input class="player__vol-range" id="vol" type="range" min="0" max="1" step="0.01" value="0.6" aria-label="Volumen">
+                                    </label>
+                                </div>
                             </div>
                             <audio id="audio" preload="none" data-src="<%= s.preview.file %>"></audio>
                         </div>

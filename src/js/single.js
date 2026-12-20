@@ -129,6 +129,26 @@ const player = (() => {
         else audio.pause();
     }
 
+    // Volumen: arranca al 60% y se recuerda en este navegador. En iPhone y iPad el volumen solo se cambia
+    // con los botones del teléfono (el navegador lo ignora), así que ahí el control no se muestra
+    const vol = $('#vol');
+    const VOL_KEY = 'cheto-volumen';
+    function setVolume(v, save) {
+        v = Math.min(1, Math.max(0, Number(v)));
+        audio.volume = v;
+        vol.value = v;
+        vol.style.setProperty('--v', v);
+        $('#vol-wrap').classList.toggle('is-muted', v === 0);
+        if (save) try { localStorage.setItem(VOL_KEY, v); } catch {}
+    }
+    let saved = null;
+    try { saved = localStorage.getItem(VOL_KEY); } catch {}
+    setVolume(saved !== null && !isNaN(saved) ? saved : .6);
+    vol.addEventListener('input', () => setVolume(vol.value, true));
+    audio.volume = .5;
+    if (audio.volume !== .5) $('#vol-wrap').hidden = true;
+    setVolume(vol.value);
+
     btn.addEventListener('click', toggle);
     audio.addEventListener('play', () => {
         page.classList.add('is-playing');

@@ -103,7 +103,8 @@ pensada para las campañas: arte, links a las tiendas y códigos de trackeo.
 ## Modo 3D (easter egg)
 
 Un clic en el símbolo de la banda (arriba a la izquierda) cambia los videos por un
-gaussian splat del edificio con parallax 3D, y opcionalmente sigue la cara por webcam.
+gaussian splat del edificio con parallax 3D. En computadoras sigue el mouse, y opcionalmente la cara por webcam;
+en celulares y tablets, el giroscopio del teléfono.
 Otro clic vuelve a los videos.
 
 - El símbolo late para invitar al clic hasta que el visitante descubre el modo 3D; después se calma en ese
@@ -124,7 +125,9 @@ Otro clic vuelve a los videos.
 - Rendimiento: cada gaussiana se dibuja hasta 2,0 desvíos en desktop y 1,8 en mobile (Spark usa 2,83),
   la resolución interna se adapta sola a la fluidez, no se redibuja con la cámara quieta y la
   escena se congela con el modal abierto.
-- Movimiento: mouse en desktop; en celulares, vaivén amplio o inclinación del teléfono; cara por webcam (opt-in).
+- Movimiento: mouse en desktop, y cara por webcam (opt-in, solo computadoras). En celulares y tablets no se ofrece la
+  cámara: al tocar "Entrar" en el modal se activa el giroscopio (en iPhone pide permiso). Sin permiso o sin sensor,
+  la escena hace un vaivén automático.
 - Pruebas: `?splat=full|mobile|lite|<archivo>`, `?dpr=`, `?fps=` (0 = sin tope) y `?std=` fuerzan versión y calidad.
 - Visor: [Spark](https://sparkjs.dev) (`src/js/splat-bg.js`). Cara: MediaPipe (`src/js/face-track.js`).
   El runtime de MediaPipe y el modelo (`static/models/blaze_face_short_range.tflite`) se sirven desde el propio

@@ -566,8 +566,9 @@ function stopTilt() {
 let faceStop = null;
 const faceBtn = $('#face-toggle');
 
-// También en celulares y tablets (cámara frontal). Requiere HTTPS o localhost.
-const canUseCamera = () => !!(config.faceTracking && navigator.mediaDevices?.getUserMedia && window.isSecureContext);
+// Solo en computadoras: en celulares y tablets el movimiento sale del giroscopio (ver startTilt).
+// Requiere HTTPS o localhost.
+const canUseCamera = () => !!(config.faceTracking && !isMobileDevice && navigator.mediaDevices?.getUserMedia && window.isSecureContext);
 
 function setFaceState(state) {
     faceBtn.dataset.state = state;

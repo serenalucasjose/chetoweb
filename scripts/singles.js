@@ -150,14 +150,14 @@ function parseLyrics(file) {
         });
 }
 
-// La preescucha arranca `preescucha_dias` días (2 por defecto) antes de la salida y termina al salir.
+// La preescucha arranca `preescucha_dias` días (3 por defecto) antes de la salida y termina al salir.
 // Si el build se hace cuando el tema ya salió, el audio no se publica.
 function preparePreview(data, slug, date, file) {
     if (!data.preescucha) return null;
     const src = path.join(PREVIEWS_DIR, data.preescucha);
     if (!fs.existsSync(src)) throw new Error(`${file}: no encuentro preescuchas/${data.preescucha}`);
     if (Date.now() >= Date.parse(date.iso)) return null;
-    const days = Number(data.preescucha_dias || 2);
+    const days = Number(data.preescucha_dias || 3);
     if (!(days > 0)) throw new Error(`${file}: "preescucha_dias" tiene que ser un número mayor que 0`);
     const start = new Date(Date.parse(date.iso) - days * 86400000).toISOString();
     const lyrics = parseLyrics(path.join(SINGLES_DIR, `${slug}.lrc`));

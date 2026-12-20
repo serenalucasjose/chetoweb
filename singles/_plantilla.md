@@ -9,7 +9,7 @@ descripcion:               # opcional: texto para buscadores y al compartir el l
 subtitulo:                 # opcional: aparece debajo del título (ej: "feat. Alguien")
 publicado: true            # false = no se genera la landing
 preescucha:                # opcional: audio en preescuchas/ (ej: nombre-del-tema.mp3). Se escucha en la landing los días antes de la fecha
-preescucha_dias: 2         # opcional: cuántos días antes arranca la preescucha (2 si no se pone)
+preescucha_dias: 3         # opcional: cuántos días antes arranca la preescucha (3 si no se pone)
 links:                     # vacío = no se muestra. Se muestran en este orden
   spotify:
   youtube_music:

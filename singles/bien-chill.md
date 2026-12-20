@@ -3,7 +3,7 @@ titulo: Bien chill
 fecha: 2026-12-22
 arte: bien-chill.jpg
 color: "#AA00FF"
-preescucha: bien-chill.mp3   # audio en preescuchas/; se escucha los 2 días antes de la fecha (letra: singles/bien-chill.lrc)
+preescucha: bien-chill.mp3   # audio en preescuchas/; se escucha los 3 días antes de la fecha (letra: singles/bien-chill.lrc)
 links:
   spotify: https://spotify.link/yBlo0vKQHJb                 # placeholder: perfil de Cheto
   youtube_music: https://music.youtube.com/search?q=Cheto   # placeholder

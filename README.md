@@ -69,7 +69,7 @@ pensada para las campañas: arte, links a las tiendas y códigos de trackeo.
 - **Fecha**: antes del día de salida la landing muestra cuenta regresiva (y el botón de pre-save si hay link);
   desde las 00:00 (hora Argentina) de `fecha` muestra los links de las tiendas, sin volver a deployar.
   Para ver cómo queda cada estado: `?preview=soon`, `?preview=listen` (preescucha) o `?preview=out` al final de la URL.
-- **Preescucha**: con `preescucha: <archivo>.mp3` en el `.md` (el audio va en `preescuchas/`), los 2 días antes de la
+- **Preescucha**: con `preescucha: <archivo>.mp3` en el `.md` (el audio va en `preescuchas/`), los 3 días antes de la
   fecha (`preescucha_dias` para cambiarlo) la landing muestra un reproductor con la cuenta regresiva. El día de salida
   desaparece sola y en su lugar quedan los links de las tiendas (Spotify primero). Para probarla: `?preview=listen`.
   - **Volumen**: arranca al 60% y cada navegador recuerda el que eligió. En iPhone y iPad no hay control (el volumen

@@ -209,6 +209,28 @@ h1 { margin: 0; }
     &:hover { background: $grad; border-color: $red; }
 }
 
+// × de cerrar: solo en mobile, en el lugar del botón cheto.tech
+.top__close {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin-right: -8px;
+    border: 1px solid $line;
+    border-radius: 50%;
+    transition: background .25s, border-color .25s;
+
+    svg { width: 18px; height: 18px; fill: none; stroke: $fg; stroke-width: 1.6; stroke-linecap: round; }
+
+    &:active { background: rgba(240, 240, 240, .12); border-color: $fg; }
+}
+
+@include mobile {
+    .top__home { display: none; }
+    .top__close { display: flex; }
+}
+
 /* Contenido */
 
 .single__content {

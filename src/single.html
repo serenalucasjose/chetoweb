@@ -48,8 +48,12 @@
                 <a class="sign" href="<%= base %>" aria-label="Volver a cheto.tech">
                     <img class="top__sign" src="<%= base %>img/cheto-sign.svg" alt="Signo Cheto">
                 </a>
-                <a class="btn" href="<%= base %>" data-track="home">
+                <a class="btn top__home" href="<%= base %>" data-track="home">
                     <span>cheto.tech</span><span class="thin">↗</span>
+                </a>
+                <!-- En mobile, en lugar del botón cheto.tech: una × para volver a la home -->
+                <a class="top__close" href="<%= base %>" data-track="home-close" aria-label="Cerrar y volver a cheto.tech">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
                 </a>
             </header>
 

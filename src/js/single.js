@@ -254,7 +254,7 @@ function keepCampaign() {
     const params = new URLSearchParams(location.search);
     const keep = [...params].filter(([k]) => /^utm_|^(fbclid|gclid|ttclid)$/.test(k));
     if (!keep.length) return;
-    $$('a[data-track="home"], a.sign').forEach(a => {
+    $$('a[data-track="home"], a[data-track="home-close"], a.sign').forEach(a => {
         const url = new URL(a.href, location.href);
         keep.forEach(([k, v]) => url.searchParams.set(k, v));
         a.href = url.toString();
@@ -269,8 +269,12 @@ function goHome() {
     location.href = $('a[data-track="home"]').href;
 }
 
+// En mobile el clic en el fondo no hace nada (es fácil tocarlo sin querer): ahí se cierra con la ×.
+const mobile = matchMedia('(max-width: 959.98px)');
+
 function setupClose() {
     page.addEventListener('click', e => {
+        if (mobile.matches) return;
         if (e.target.closest('a, button, .single__art, .single__info')) return;
         if (String(getSelection())) return; // estaba seleccionando texto
         goHome();

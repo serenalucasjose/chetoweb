@@ -90,8 +90,9 @@ pensada para las campañas: arte, links a las tiendas y códigos de trackeo.
 - **Arte**: los originales de `artes-singles/` no se suben al repo (son pesados); se commitean las versiones
   achicadas de `static/img/singles/` (`<slug>.jpg` de 1200 px y `<slug>-sm.jpg` para el fondo). Solo se
   regeneran si el original es más nuevo. Si falta el arte, la landing sale igual, sin imagen.
-- **Volver a la home**: la landing funciona como un modal. Un clic en el fondo (fuera del arte, del texto y de
-  los links) o Escape vuelve a la home, igual que el símbolo y el botón "cheto.tech".
+- **Volver a la home**: la landing funciona como un modal. En desktop, un clic en el fondo (fuera del arte, del texto y de
+  los links) o Escape vuelve a la home, igual que el símbolo y el botón "cheto.tech". En mobile el fondo no hace
+  nada (se toca sin querer): en lugar del botón "cheto.tech" hay una × que vuelve a la home.
 - **Trackeo**: lo que se pegue en `singles/_tracking.html` (GTM, GA4, Meta Pixel) va en el `<head>` de todas
   las landings. Cada clic a una tienda o red manda el evento `cheto_click` con `{ single, destino, fase }`
   (a `dataLayer`, `gtag` y `fbq`, según lo que esté instalado).

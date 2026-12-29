@@ -1,0 +1,238 @@
+<% const p = htmlWebpackPlugin.options.prensa; const esc = htmlWebpackPlugin.options.esc; const base = '../';
+   const secs = p.temas.reduce((a, t) => { const [m, s] = (t.duration || '0:0').split(':').map(Number); return a + m * 60 + s; }, 0);
+   const first = p.temas[0]; %><!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0B0A0A">
+    <!-- Página privada para prensa: no se indexa ni se linkea desde el sitio -->
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <meta name="referrer" content="no-referrer">
+    <title><%= esc(p.disco) %> — Cheto · Prensa</title>
+    <meta name="description" content="Dossier y preescucha de <%= esc(p.disco) %>, el nuevo disco de Cheto.">
+    <meta property="og:title" content="<%= esc(p.disco) %> — Cheto · Preescucha para prensa">
+    <meta property="og:description" content="Dossier de la banda y los <%= p.temas.length %> temas del disco, con letra.">
+    <meta property="og:image" content="https://cheto.tech/img/og-cheto.jpg">
+    <link rel="icon" href="<%= base %>img/cheto-sign.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;300;500;700&display=swap" rel="stylesheet">
+    <link rel="preload" as="image" href="<%= base %>img/lo-que-hay-debajo.webp">
+</head>
+
+<!-- Generada desde prensa/config.js: no editar este archivo, editar el config y volver a hacer el build. -->
+
+<body>
+    <main class="press" id="press" style="--accent: <%= esc(first.color) %>"
+        data-audio-base="<%= esc(p.audioBase) %>"<% if (p.audioKeyed) { %> data-audio-keyed<% } %>>
+
+        <!-- Fondo: video (apaisado en computadoras, vertical en celulares), teñido con el arte del tema que suena + textura -->
+<% const v = p.videoFondo; if (v && v.desktop) { %>        <video class="press__video" id="bg-video" muted loop playsinline preload="none" aria-hidden="true"
+            data-desktop="<%= base %><%= v.desktop %>" data-desktop-poster="<%= base %><%= v.desktopPoster %>"
+            data-mobile="<%= base %><%= v.mobile || v.desktop %>" data-mobile-poster="<%= base %><%= v.mobilePoster || v.desktopPoster %>"></video>
+<% } %>        <div class="press__bg<% if (v && v.desktop) { %> press__bg--tint<% } %>" aria-hidden="true">
+            <img id="bg-a" src="<%= base %><%= first.artSmall %>" alt="">
+            <img id="bg-b" alt="">
+        </div>
+        <div class="press__glow" aria-hidden="true"></div>
+        <div class="vignette" aria-hidden="true"></div>
+        <div class="scanlines" aria-hidden="true"></div>
+        <div class="grain" aria-hidden="true"><div class="grain__tex"></div></div>
+
+        <div class="press__ui">
+            <header class="top">
+                <div class="top__right">
+                    <span class="eyebrow eyebrow--dot top__note"><span class="dot"></span>Preescucha para prensa · No compartir</span>
+                    <!-- Efecto sobre el video (oscurecido, color del tema, viñeta, scanlines, grano): apagado por defecto -->
+                    <button class="fx-switch" id="fx-switch" type="button" role="switch" aria-checked="false">
+                        <span class="fx-switch__track" aria-hidden="true"><span class="fx-switch__knob"></span></span>
+                        <span class="fx-switch__label">Efecto</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- 01 — Cheto -->
+            <section class="intro" id="inicio" aria-label="Cheto">
+                <img class="intro__word" src="<%= base %>img/cheto-word.svg" alt="CHETO">
+                <h1 class="genres" aria-label="Pop, rave y rock"><span>Pop</span><i>+</i><span>Rave</span><i>+</i><span>Rock</span></h1>
+                <p class="intro__tag">Hay canciones, hay máquinas, hay guitarras.</p>
+                <nav class="intro__nav" aria-label="Secciones">
+                    <a class="intro__link intro__link--main" href="#escuchar">Nuevo disco</a>
+                    <a class="intro__link" href="#videos">Videos</a>
+                    <a class="intro__link" href="#banda">La banda</a>
+                    <a class="intro__link" href="#en-vivo">En vivo</a>
+                    <a class="intro__link" href="#contacto">Contacto</a>
+                </nav>
+            </section>
+
+            <!-- 02 — Lo que hay debajo: el álbum completo, con el reproductor continuo -->
+            <section class="album" id="escuchar" aria-label="<%= esc(p.disco) %>">
+                <div class="album__head">
+                    <div class="album__art">
+                        <img src="<%= base %>img/prensa/portada.jpg" alt="<%= esc(p.disco) %> — portada del álbum" width="1400" height="1400">
+                    </div>
+                    <div class="album__info">
+                        <h2 class="album__title"><%= esc(p.disco) %></h2>
+                        <p class="album__meta">
+                            <span>Álbum</span>
+                            <span><%= p.fecha ? p.fecha.slice(0, 4) : '' %></span>
+                            <span><%= p.temas.length %> canciones</span>
+                        </p>
+                        <p><em><%= esc(p.disco) %></em> es el segundo álbum de Cheto. Ocho canciones que exploran la distancia entre lo que mostramos y lo que somos.</p>
+                        <p>El disco recorre vínculos, contradicciones y deseos, asomándose a lo que permanece fuera de cuadro.</p>
+                        <button class="btn btn--solid album__cta" id="play-all" type="button">
+                            <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+                            <span>Iniciar preescucha</span>
+                        </button>
+                        <p class="section-note" id="audio-note">Escucha privada hasta la salida.</p>
+                    </div>
+                </div>
+
+                <div class="listen__grid">
+                    <ol class="tracks" id="tracks">
+<% p.temas.forEach((t, i) => { %>                        <li>
+                            <button class="track" type="button" data-i="<%= i %>" style="--c: <%= esc(t.color) %>">
+                                <span class="track__n"><%= t.n %></span>
+                                <img class="track__art" src="<%= base %><%= t.art %>" alt="" loading="lazy" width="1200" height="1200">
+                                <span class="track__body">
+                                    <span class="track__title"><%= esc(t.title) %></span>
+                                    <span class="track__meta">Single · <span class="track__date" data-iso="<%= t.singleIso %>"><%= esc(t.single) %></span></span>
+                                </span>
+                                <span class="track__eq" aria-hidden="true"><i></i><i></i><i></i></span>
+                                <span class="track__dur"><%= esc(t.duration) %></span>
+                            </button>
+                        </li>
+<% }); %>                    </ol>
+
+                    <!-- En mobile es una barra fija abajo que se abre a pantalla completa con la letra -->
+                    <aside class="stage" id="stage" aria-label="Reproductor">
+                        <div class="stage__progress" aria-hidden="true"><div class="stage__progress-fill" id="mini-fill"></div></div>
+                        <button class="stage__close" id="stage-close" type="button" aria-label="Cerrar la letra">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                        </button>
+                        <div class="stage__head" id="stage-head">
+                            <img class="stage__art" id="st-art" src="<%= base %><%= first.art %>" alt="" width="1200" height="1200">
+                            <div class="stage__meta">
+                                <span class="eyebrow" id="st-n"><%= first.n %> · Single · <%= esc(first.single) %></span>
+                                <span class="stage__title" id="st-title"><%= esc(first.title) %></span>
+                            </div>
+                            <button class="stage__mini" id="mini-play" type="button" aria-label="Escuchar">
+                                <svg class="player__icon player__icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+                                <svg class="player__icon player__icon--pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+                            </button>
+                        </div>
+
+                        <p class="stage__msg" id="stage-msg" role="status" hidden></p>
+                        <div class="player">
+                            <div class="player__bar" id="bar" role="slider" tabindex="0" aria-label="Posición" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                                <div class="player__fill" id="fill"></div>
+                            </div>
+                            <div class="player__row">
+                                <span class="player__time"><span id="cur">0:00</span> / <span id="dur"><%= esc(first.duration) %></span></span>
+                                <div class="player__ctrls">
+                                    <button class="player__skip" id="prev" type="button" aria-label="Tema anterior">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM19 5.5v13L9 12z"/></svg>
+                                    </button>
+                                    <button class="player__btn" id="play" type="button" aria-label="Escuchar">
+                                        <svg class="player__icon player__icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+                                        <svg class="player__icon player__icon--pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+                                    </button>
+                                    <button class="player__skip" id="next" type="button" aria-label="Tema siguiente">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM5 5.5v13L15 12z"/></svg>
+                                    </button>
+                                </div>
+                                <label class="player__vol" id="vol-wrap">
+                                    <svg class="player__vol-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="player__vol-wave" d="M15 9a4.2 4.2 0 0 1 0 6M17.6 6.6a7.6 7.6 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                                    <input class="player__vol-range" id="vol" type="range" min="0" max="1" step="0.01" value="0.6" aria-label="Volumen">
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="lyrics" id="lyrics" aria-live="off">
+                            <div class="lyrics__list" id="lyrics-list"></div>
+                        </div>
+                        <audio id="audio" preload="none"></audio>
+                    </aside>
+                </div>
+            </section>
+
+            <!-- Videos (los "highlights" del dossier): uno vertical por canción, en un carrusel que se desliza -->
+            <section class="highlights" id="videos" aria-label="Videos">
+                <div class="section-head section-head--row">
+                    <span class="eyebrow">Videos</span>
+                    <div class="hl-arrows">
+                        <button class="hl-arrow" id="hl-prev" type="button" aria-label="Videos anteriores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+                        <button class="hl-arrow" id="hl-next" type="button" aria-label="Más videos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+                    </div>
+                </div>
+                <ul class="hl-grid">
+<% p.highlights.forEach((h, i) => { %>                    <li>
+                        <button class="hl<% if (!h.video) { %> is-empty<% } %>" type="button" data-i="<%= i %>" style="--c: <%= esc(h.color) %>"<% if (h.video) { %> data-video="<%= base %><%= h.video %>"<% } else { %> disabled<% } %>
+                            aria-label="<%= esc(h.title) %><% if (!h.video) { %> (video próximamente)<% } %>">
+                            <img class="hl__thumb" src="<%= base %><%= h.poster || h.art %>" alt="" loading="lazy">
+                            <span class="hl__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+                            <span class="hl__title"><%= esc(h.title) %></span>
+                        </button>
+                    </li>
+<% }); %>                </ul>
+            </section>
+
+            <!-- 04 — La banda -->
+            <section class="band" id="banda" aria-label="La banda">
+                <span class="eyebrow">La banda</span>
+                <div class="band__text">
+                    <p class="band__lead">Cheto nace en La Plata en 2019. Tras publicar sus primeros sencillos, registra su álbum debut durante la pandemia. El proyecto atraviesa distintas formaciones hasta consolidarse como trío.</p>
+                    <p>En 2024 comienza a llevar sus canciones al escenario, formando parte del circuito under y pasando por espacios y encuentros como PuraVida, Ciudad de Gatos y Festival Vamush.</p>
+                    <p>Con <em><%= esc(p.disco) %></em>, su segundo álbum, Cheto abre una nueva etapa.</p>
+                    <p class="band__members">Actualmente, Cheto está formado por <strong>Lucas Serena</strong>, <strong>Ramiro Uribarri</strong> y <strong>Leandro Carrizo</strong>.</p>
+                </div>
+            </section>
+
+            <!-- 05 — En vivo -->
+            <section class="live" id="en-vivo" aria-label="En vivo">
+                <figure class="live__photo"><img src="<%= base %><%= p.fotoEnVivo.src %>" alt="<%= esc(p.fotoEnVivo.alt) %>" loading="lazy"></figure>
+                <div class="live__text">
+                    <span class="eyebrow">En vivo</span>
+                    <p class="live__lead">Voz, guitarra, percusión electrónica y máquinas.</p>
+                    <p>Cheto lleva sus canciones al escenario en un formato híbrido, donde las secuencias electrónicas conviven con la interpretación en directo.</p>
+                    <p>Un show que reúne la inmediatez del pop, la potencia del rock y la intensidad de una pista de baile.</p>
+<% if (p.riderUrl) { %>                    <a class="btn" href="<%= esc(p.riderUrl) %>" target="_blank" rel="noopener"><span>Rider técnico</span><span class="thin">↗</span></a>
+<% } %>                </div>
+            </section>
+
+            <!-- 06 — Contacto -->
+            <section class="contact" id="contacto" aria-label="Booking y contacto">
+                <img class="contact__sign" src="<%= base %>img/cheto-sign.svg" alt="Signo Cheto">
+                <span class="eyebrow">Booking &amp; contacto</span>
+                <a class="mail" href="mailto:<%= esc(p.contacto) %>"><%= esc(p.contacto) %></a>
+                <nav class="contact__links" aria-label="Redes">
+                    <a data-link="instagramUrl" target="_blank" rel="noopener">Instagram</a>
+                    <a data-link="spotifyUrl" target="_blank" rel="noopener">Spotify</a>
+                    <a data-link="youtubeUrl" target="_blank" rel="noopener">YouTube</a>
+                    <a href="https://cheto.tech" target="_blank" rel="noopener">Web oficial</a>
+                </nav>
+            </section>
+
+            <!-- Volver al inicio: aparece cuando la primera pantalla queda atrás -->
+            <a class="to-top" id="to-top" href="#inicio" aria-label="Volver al inicio">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg><span>Inicio</span>
+            </a>
+
+            <footer class="foot">
+                <span class="eyebrow">Cheto · <%= esc(p.disco) %></span>
+                <span class="foot__note">Material exclusivo para prensa. Por favor, no compartas el audio ni este link.</span>
+            </footer>
+        </div>
+    </main>
+
+    <!-- Tracklist con letra para el reproductor -->
+    <script type="application/json" id="temas"><%= JSON.stringify(p.temas.map(t => ({
+        n: t.n, title: t.title, audio: t.audio, duration: t.duration, start: t.start, color: t.color,
+        art: base + t.art, artSmall: base + t.artSmall, single: t.single, singleIso: t.singleIso,
+        lyrics: t.lyrics, synced: t.synced,
+    }))).replace(/</g, '\\u003c') %></script>
+</body>
+
+</html>

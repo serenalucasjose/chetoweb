@@ -100,6 +100,73 @@ pensada para las campañas: arte, links a las tiendas y códigos de trackeo.
 - **Diseño**: `src/single.html` (estructura), `src/scss/single.scss` (estilos), `src/js/single.js`.
   Los colores y breakpoints compartidos con la home están en `src/scss/_tokens.scss`.
 
+## Prensa (dossier + preescucha del disco)
+
+`cheto.tech/prensa/`: página para mandar a periodistas. No está linkeada desde el sitio y tiene `noindex`. Sigue la estructura y
+los textos del documento "Cheto_Dossier_Estructura_y_textos_2027_v2" (carpeta Marketing del disco), en seis
+secciones (sin numerar): Cheto · Lo que hay debajo (portada, año y textos, con el reproductor continuo de los 8 temas y la letra
+sincronizada) · Highlights (un video vertical por canción) · La banda · En vivo
+(foto de show y rider) · Booking & contacto. Los textos están en `src/prensa.html`.
+
+- **Config**: `prensa/config.js`: URL (`slug`), fecha de salida del disco (`fecha`, vacía = sin fecha),
+  tracklist en orden, highlights, foto en vivo, rider y contacto.
+- **Videos** (los highlights del dossier): `highlights` en el config, uno por tema en el mismo orden: `video` y `poster` dentro de `static/`
+  (ej. `videos/highlights/bien-chill.mp4`). Van en el repo (son públicos). Carrusel horizontal de videos grandes (en celular, uno por pantalla, deslizando; en desktop, con flechas). Un clic reproduce el video en la misma
+  miniatura y pausa el disco. Sin video, la miniatura muestra el arte del tema y queda deshabilitada.
+  Hoy son los videos 3, 8 (sin glitch), 13, 22, 19, 16, 20 y 5 de la carpeta Videos del disco, enteros, a 720x1280:
+  `ffmpeg -i "3 - Bien Chill.mp4" -vf scale=720:1280 -c:v libx264 -preset slow -crf 25 -c:a aac -b:a 128k -movflags +faststart static/videos/highlights/bien-chill.mp4`
+  (poster: un cuadro del segundo 1,5 a 540x960 en `static/img/prensa/hl-<tema>.jpg`).
+- **Accesos**: la primera pantalla tiene "Nuevo disco" (baja a la sección del disco, donde está el botón
+  "Iniciar preescucha": arranca desde el tema 1 y baja hasta el reproductor; en celular lo abre con la letra), "Videos", "La banda", "En vivo" y
+  "Contacto". Cuando la primera pantalla queda atrás aparece abajo a la derecha el botón "Inicio", que vuelve arriba.
+- **Avisos del reproductor**: si el navegador frena el play o un tema falla, se muestra un aviso dentro del
+  reproductor. Si un tema no se puede bajar entero, se reproduce directo del hosting.
+- **Reproductor en celular**: la barra fija de abajo aparece al llegar a la lista de temas, o al dar play.
+- **Fechas**: solo al lado de cada single, en la lista y en el reproductor ("Single · 7 ene 2027", sacada del `.md`
+  del single). Los que ya salieron (según el reloj de quien abre la página) dicen "Ya disponible en Spotify".
+- **Portada**: `static/img/prensa/portada.jpg`, la versión con logo ("1ST 1x1 logo1.jpg" del arte del disco).
+- **En vivo**: `fotoEnVivo` y `riderUrl` (vacío = sin botón de rider). La foto es ChetoFotosMod.png recortada abajo
+  para sacar la marca de agua. Diseño: `src/prensa.html`, `src/scss/prensa.scss`,
+  `src/js/prensa.js`; los datos los junta `scripts/prensa.js`.
+- **Silencio inicial**: `inicio` en un tema del config hace que la reproducción arranque en ese segundo (Bien chill
+  y Lo que hay debajo tienen 3-4 s de silencio). No edita el archivo: la letra y el tiempo que se muestra siguen
+  siendo los del master, y "anterior" vuelve a ese punto.
+- **Por tema**: el arte, el color y la fecha de single salen de `singles/<single>.md` (también de los que tienen
+  `publicado: false`). El título del disco puede ser distinto del del single (por ejemplo, "Frecuencia" usa `whats.md`).
+- **Letra**: `singles/<single>.lrc`, mismo formato que la preescucha de los singles, con los tiempos del master.
+  Sin `.lrc` el tema muestra "letra próximamente".
+- **Audio**: los mp3 **no van al repo** (es público, y `gh-pages` también). Se suben a un hosting aparte
+  (Cloudflare R2, Bunny, un bucket, etc.) dentro de una carpeta con nombre difícil de adivinar (la *clave*), y en
+  `audioBase` va la URL del hosting con `/` al final. El link que se manda a prensa lleva la clave después del `#`:
+  `cheto.tech/<slug>/#<clave>` → el audio se pide a `<audioBase><clave>/<archivo>`. Lo que va después del `#` no
+  llega a ningún servidor ni queda en el repo. El navegador guarda la clave, por si se abre después sin el `#`. La clave tiene que tener 16 letras o números como mínimo: un `#` que no tenga esa forma (por ejemplo `#escuchar`) se ignora y se usa la guardada. Lo que se cuele alrededor al copiar el link (asteriscos, un punto) no molesta.
+  El hosting tiene que servir los archivos por HTTPS y con CORS abierto (`Access-Control-Allow-Origin`): la página baja cada tema entero con `fetch` y lo
+  reproduce desde la memoria, porque Cloudflare no responde pedidos por partes (Range) y sin eso la barra no deja saltar
+  a otro momento. Sin clave, la página se ve pero el reproductor queda deshabilitado con un aviso.
+- **Probar en local**: los mp3 van en `prensa-audio/` (ignorada por git) con los nombres de `audio` en el config.
+  Si esa carpeta existe, `npm start` siempre usa esos mp3, sin clave: `http://localhost:8080/<slug>/` (o la IP de la
+  compu en el celular, en el mismo wifi). Para probar con el hosting y la clave: `PRENSA_REMOTO=1 npm start`. Un build de producción
+  con `audioBase` vacío avisa en la consola y la página publicada no tiene audio.
+  `ffmpeg -i master.wav -map_metadata -1 -b:a 160k prensa-audio/<tema>.mp3`
+- **Subir el audio**: `prensa-subir/<clave>/` (también ignorada por git) tiene los mp3 dentro de la carpeta con la clave,
+  listos para subir tal cual al hosting. La clave es el nombre de esa carpeta: no la commitees ni la pegues en el repo.
+  Hosting actual: Cloudflare (Workers & Pages → "Upload your static files", proyecto `media`). Se arrastra la carpeta
+  `prensa-subir` entera; el `index.html` de la raíz evita que Cloudflare tome la carpeta de la clave como raíz
+  (sin él, los mp3 quedan en `media…/factos.mp3`, sin clave). El `_headers` da el permiso CORS que necesita la página.
+  Cada subida reemplaza a la anterior.
+- **Video de fondo**: `videoFondo` en el config: uno apaisado para computadoras (`static/videos/prensa-desktop.mp4`,
+  sacado de "17 - Lo que hay debajo" rotado 90° antihorario) y uno vertical para celulares (`prensa-mobile.mp4`, de
+  "16 - Lo que hay debajo"), sin audio. Con "reducir movimiento"
+  o ahorro de datos se ve solo el poster (`static/img/prensa/video-*.jpg`). Para regenerarlos:
+  `ffmpeg -i "17 - ….mp4" -vf "transpose=2,scale=1920:1080,hqdn3d=1.5:1.5:6:6" -an -c:v libx264 -preset slower -crf 24 -movflags +faststart static/videos/prensa-desktop.mp4`
+  (el vertical sin `transpose`, con `scale=1080:1920` y `-crf 26`). El `hqdn3d` limpia el grano del original, que si no se
+  come la calidad. Por defecto el video se ve
+  limpio; el switch "Efecto" (arriba a la derecha) prende el oscurecido con el color del tema, la viñeta, las scanlines
+  y el grano. Cada navegador recuerda la elección (`localStorage`: `cheto-prensa-efecto`).
+- **Reproductor**: al terminar un tema sigue con el próximo; barra espaciadora para pausar, flechas para adelantar en la
+  barra, controles en la pantalla bloqueada y un clic en un verso salta a ese momento. En mobile es una barra fija
+  abajo; al tocarla se abre a pantalla completa con la letra (se cierra con la flecha o con el "atrás" del teléfono).
+
 ## Modo 3D (easter egg)
 
 Un clic en el símbolo de la banda (arriba a la izquierda) cambia los videos por un

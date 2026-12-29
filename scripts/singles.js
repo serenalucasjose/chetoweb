@@ -16,7 +16,7 @@ const PREVIEWS_DIR = path.join(ROOT, 'preescuchas'); // audios de las preescucha
 const OUT_IMG_DIR = path.join(ROOT, 'static', 'img', 'singles'); // se commitea: el build no depende de los originales
 const SITE_URL = 'https://cheto.tech';
 const TZ_OFFSET = '-03:00'; // hora de Argentina
-const RESERVED = ['img', 'videos', 'files', 'splat', 'models', 'mediapipe', 'singles'];
+const RESERVED = ['img', 'videos', 'files', 'splat', 'models', 'mediapipe', 'singles', 'prensa', 'prensa-audio'];
 
 // Tiendas conocidas, en el orden en que se muestran. Cualquier otra clave en `links`
 // también se muestra, con el nombre tal cual.
@@ -172,7 +172,8 @@ function preparePreview(data, slug, date, file) {
 
 /* ---------- Carga ---------- */
 
-function loadSingles() {
+// all: true incluye también los temas con `publicado: false` (los usa la página de prensa)
+function loadSingles({ all = false } = {}) {
     if (!fs.existsSync(SINGLES_DIR)) return [];
     const tracking = fs.existsSync(path.join(SINGLES_DIR, '_tracking.html'))
         ? fs.readFileSync(path.join(SINGLES_DIR, '_tracking.html'), 'utf8') : '';
@@ -181,7 +182,7 @@ function loadSingles() {
         .filter(f => f.endsWith('.md') && !f.startsWith('_'))
         .map(file => {
             const { data, body } = parseFrontMatter(fs.readFileSync(path.join(SINGLES_DIR, file), 'utf8'), file);
-            if (data.publicado === false) return null;
+            if (data.publicado === false && !all) return null;
             if (!data.titulo) throw new Error(`singles/${file}: falta "titulo"`);
             const slug = data.slug || file.replace(/\.md$/, '');
             if (!/^[a-z0-9-]+$/.test(slug)) throw new Error(`singles/${file}: el slug "${slug}" solo puede tener minúsculas, números y guiones`);
@@ -226,4 +227,4 @@ function loadSingles() {
     return singles;
 }
 
-module.exports = { loadSingles, esc };
+module.exports = { loadSingles, parseLyrics, esc };

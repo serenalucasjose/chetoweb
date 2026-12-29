@@ -10,3 +10,8 @@ dist
 
 # Originales del arte de los singles (pesados). El build usa las versiones achicadas de static/img/singles/
 artes-singles/
+
+# Audio de la página de prensa (temas sin publicar: el repo es público). Ver "Prensa" en el README
+# prensa-audio/: para probar en local. prensa-subir/<clave>/: carpeta lista para subir al hosting del audio
+prensa-audio/
+prensa-subir/

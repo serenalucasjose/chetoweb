@@ -57,7 +57,9 @@ function loadPrensa(dev) {
 
     const highlights = temas.map((t, i) => {
         const h = (cfg.highlights || [])[i] || {};
-        return { title: t.title, color: t.color, art: t.art, video: h.video || '', poster: h.poster || '' };
+        // slug para los links directos (?video=<slug>): el nombre del archivo de audio, sin .mp3
+        const slug = path.basename(t.audio || '', path.extname(t.audio || ''));
+        return { title: t.title, slug, color: t.color, art: t.art, video: h.video || '', poster: h.poster || '' };
     });
 
     return {

@@ -44,7 +44,7 @@
         <div class="press__ui">
             <header class="top">
                 <div class="top__right">
-                    <span class="eyebrow eyebrow--dot top__note"><span class="dot"></span>Preescucha para prensa · No compartir</span>
+                    <span class="eyebrow eyebrow--dot top__note"><span class="dot"></span>Preescucha para prensa</span>
                 </div>
             </header>
 
@@ -164,7 +164,7 @@
                 </div>
                 <ul class="hl-grid">
 <% p.highlights.forEach((h, i) => { %>                    <li>
-                        <button class="hl<% if (!h.video) { %> is-empty<% } %>" type="button" data-i="<%= i %>" style="--c: <%= esc(h.color) %>"<% if (h.video) { %> data-video="<%= base %><%= h.video %>"<% } else { %> disabled<% } %>
+                        <button class="hl<% if (!h.video) { %> is-empty<% } %>" type="button" data-i="<%= i %>" data-slug="<%= esc(h.slug) %>" style="--c: <%= esc(h.color) %>"<% if (h.video) { %> data-video="<%= base %><%= h.video %>"<% } else { %> disabled<% } %>
                             aria-label="<%= esc(h.title) %><% if (!h.video) { %> (video próximamente)<% } %>">
                             <img class="hl__thumb" src="<%= base %><%= h.poster || h.art %>" alt="" loading="lazy">
                             <span class="hl__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
@@ -217,7 +217,6 @@
 
             <footer class="foot">
                 <span class="eyebrow">Cheto · <%= esc(p.disco) %></span>
-                <span class="foot__note">Material exclusivo para prensa. Por favor, no compartas el audio ni este link.</span>
             </footer>
         </div>
     </main>

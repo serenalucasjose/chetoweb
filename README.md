@@ -125,6 +125,9 @@ sincronizada) · Highlights (un video vertical por canción) · La banda · En v
 - **Fechas**: solo al lado de cada single, en la lista y en el reproductor ("Single · 7 ene 2027", sacada del `.md`
   del single). Los que ya salieron (según el reloj de quien abre la página) dicen "Ya disponible en Spotify".
 - **Portada**: `static/img/prensa/portada.jpg`, la versión con logo ("1ST 1x1 logo1.jpg" del arte del disco).
+- **Links directos** (para el PDF del dossier): `cheto.tech/prensa/?video=<tema>#<clave>` baja a Videos con ese video
+  al frente y resaltado (`<tema>` = nombre del mp3 sin `.mp3`, ej. `factos`); `?ir=escuchar|videos|banda|en-vivo|contacto`
+  baja a esa sección.
 - **En vivo**: `fotoEnVivo` y `riderUrl` (vacío = sin botón de rider). La foto es ChetoFotosMod.png recortada abajo
   para sacar la marca de agua. Diseño: `src/prensa.html`, `src/scss/prensa.scss`,
   `src/js/prensa.js`; los datos los junta `scripts/prensa.js`.

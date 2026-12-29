@@ -506,6 +506,33 @@ $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
     scrollTo({ top: target.getBoundingClientRect().top + scrollY - margin, behavior });
 }));
 
+/* ---------- Links directos (desde el PDF): ?video=<tema> y ?ir=<sección> ---------- */
+
+// ?video=factos baja a Videos y deja ese video al frente del carrusel, resaltado (el play lo da la persona:
+// el navegador no deja arrancar un video con sonido solo). ?ir=escuchar|videos|banda|en-vivo|contacto baja a esa sección.
+(() => {
+    const q = new URLSearchParams(location.search);
+    const slug = q.get('video');
+    const sec = q.get('ir');
+    const card = slug && $(`.hl[data-slug="${CSS.escape(slug)}"]`);
+    const target = card ? $('#videos') : (sec && document.getElementById(sec));
+    if (!target) return;
+    const go = () => {
+        const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+        scrollTo({ top: target.getBoundingClientRect().top + scrollY - margin, behavior: 'auto' });
+        if (!card) return;
+        const list = $('.hl-grid');
+        const li = card.parentElement;
+        list.scrollTo({ left: li.offsetLeft - list.offsetLeft - (list.clientWidth - li.offsetWidth) / 2, behavior: 'auto' });
+        card.classList.add('is-focus');
+        card.focus({ preventScroll: true });
+        card.addEventListener('blur', () => card.classList.remove('is-focus'), { once: true });
+    };
+    // Después de que carguen fotos y fuentes, para que la posición no se corra
+    if (document.readyState === 'complete') requestAnimationFrame(go);
+    else addEventListener('load', () => requestAnimationFrame(go), { once: true });
+})();
+
 /* ---------- Barra del reproductor en mobile: aparece al llegar al disco (o al dar play) ---------- */
 
 if ('IntersectionObserver' in window && !noAudio) {

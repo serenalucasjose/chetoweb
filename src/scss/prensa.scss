@@ -70,24 +70,6 @@ button { font-family: inherit; }
     @include mobile { filter: brightness(.52) saturate(.9) contrast(1.05); }
 }
 
-// Sin el efecto (por defecto, switch "Efecto" apagado): el video tal cual, sin capas encima.
-// Una sombra suave detrás del texto lo mantiene legible sobre las partes claras del video.
-.press:not(.is-fx) {
-    .press__video { filter: none; }
-    .press__bg, .press__glow, .vignette, .scanlines, .grain { opacity: 0; }
-    .press__ui { text-shadow: 0 1px 14px rgba(0, 0, 0, .7), 0 0 2px rgba(0, 0, 0, .5); }
-
-    // Los bloques de texto largo llevan un panel translúcido: el video sigue viéndose, el texto se lee
-    .album__info, .band__text, .live__text {
-        padding: clamp(20px, 2.4vw, 32px);
-        background: rgba(11, 10, 10, .5);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
-    }
-    .tracks { background: rgba(11, 10, 10, .45); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
-}
-
-.press__video, .press__bg, .press__glow, .vignette, .scanlines, .grain { transition: opacity .6s ease, filter .6s ease; }
 
 // Con video, el arte del tema queda como un velo de color encima (cambia con cada tema)
 .press__bg--tint {
@@ -292,51 +274,6 @@ button { font-family: inherit; }
     gap: 14px;
 }
 
-// Switch del efecto
-.fx-switch {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-height: 32px;
-    padding: 4px 0;
-    border: 0;
-    background: transparent;
-    color: #C9C7C7;
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: .28em;
-    text-transform: uppercase;
-    cursor: pointer;
-
-    &:focus-visible { outline: 1px solid $fg; outline-offset: 4px; }
-    @media (hover: hover) { &:hover { color: $fg; } }
-}
-
-.fx-switch__track {
-    position: relative;
-    width: 34px;
-    height: 18px;
-    border: 1px solid $line;
-    border-radius: 9px;
-    transition: background .3s, border-color .3s;
-}
-
-.fx-switch__knob {
-    position: absolute;
-    top: 3px;
-    left: 3px;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: $fg;
-    transition: transform .3s $ease;
-}
-
-.fx-switch[aria-checked="true"] {
-    color: $fg;
-    .fx-switch__track { background: linear-gradient(120deg, $violet, var(--accent)); border-color: transparent; }
-    .fx-switch__knob { transform: translateX(16px); }
-}
 
 /* ---------- 01 — Cheto ---------- */
 

@@ -158,11 +158,10 @@ sincronizada) · Highlights (un video vertical por canción) · La banda · En v
   sacado de "17 - Lo que hay debajo" rotado 90° antihorario) y uno vertical para celulares (`prensa-mobile.mp4`, de
   "16 - Lo que hay debajo"), sin audio. Con "reducir movimiento"
   o ahorro de datos se ve solo el poster (`static/img/prensa/video-*.jpg`). Para regenerarlos:
-  `ffmpeg -i "17 - ….mp4" -vf "transpose=2,scale=1920:1080,hqdn3d=1.5:1.5:6:6" -an -c:v libx264 -preset slower -crf 24 -movflags +faststart static/videos/prensa-desktop.mp4`
-  (el vertical sin `transpose`, con `scale=1080:1920` y `-crf 26`). El `hqdn3d` limpia el grano del original, que si no se
-  come la calidad. Por defecto el video se ve
-  limpio; el switch "Efecto" (arriba a la derecha) prende el oscurecido con el color del tema, la viñeta, las scanlines
-  y el grano. Cada navegador recuerda la elección (`localStorage`: `cheto-prensa-efecto`).
+  `ffmpeg -i "17 - ….mp4" -vf "transpose=2,scale=1280:720,hqdn3d=2:2:8:8" -an -c:v libx264 -preset slower -b:v 850k -movflags +faststart static/videos/prensa-desktop.mp4`
+  en dos pasadas (`-pass 1` y `-pass 2`); el vertical sin `transpose`, con `scale=720:1280` y `-b:v 560k`. Quedan en
+  unos 3,4 y 2,3 MB: con el efecto encima no hace falta más calidad. El `hqdn3d` limpia el grano del original. El video se ve oscurecido y
+  teñido con el color del tema que suena, con viñeta, scanlines y grano.
 - **Reproductor**: al terminar un tema sigue con el próximo; barra espaciadora para pausar, flechas para adelantar en la
   barra, controles en la pantalla bloqueada y un clic en un verso salta a ese momento. En mobile es una barra fija
   abajo; al tocarla se abre a pantalla completa con la letra (se cierra con la flecha o con el "atrás" del teléfono).

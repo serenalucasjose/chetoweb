@@ -591,21 +591,6 @@ if (released(temas[0].singleIso)) $('#st-n').textContent = `${temas[0].n} · Sin
 
 /* ---------- Init ---------- */
 
-// Switch "Efecto": el video se ve limpio por defecto; prendido, vuelve el oscurecido con el color del tema, la viñeta,
-// las scanlines y el grano. Cada navegador recuerda la elección.
-(() => {
-    const sw = $('#fx-switch');
-    const KEY = 'cheto-prensa-efecto';
-    const set = (on, save) => {
-        page.classList.toggle('is-fx', on);
-        sw.setAttribute('aria-checked', String(on));
-        if (save) try { localStorage.setItem(KEY, on ? '1' : '0'); } catch {}
-    };
-    let saved = null;
-    try { saved = localStorage.getItem(KEY); } catch {}
-    set(saved === '1');
-    sw.addEventListener('click', () => set(!page.classList.contains('is-fx'), true));
-})();
 
 $('#bg-a').classList.add('is-on');
 setupVideo();
